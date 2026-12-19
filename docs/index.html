@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wellness Theme — Design handoff</title>
+  <meta name="description" content="Design handoff for the Wellness Shopify theme: projects, designs, variations and live customisation.">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-side aria-label="Navigation">
+    <div class="side__brand"><span class="logo-mark" aria-hidden="true"></span><b>Handoff</b>
+      <button class="icon-only side__close" type="button" data-side-close aria-label="Close menu">✕</button></div>
+
+    <div class="ws">
+      <button class="ws__btn" type="button" data-ws-btn aria-haspopup="menu" aria-expanded="false"><span data-ws-name></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+      <div class="menu ws__menu" role="menu" data-ws-menu hidden></div>
+    </div>
+
+    <nav class="side__nav">
+      <a href="#/projects" data-nav="projects"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H8l1.5 1.5h6A1.5 1.5 0 0 1 17 8v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z"/></svg>Projects</a>
+      <div class="side__folders" data-folders></div>
+      <div class="side__label">Projects in this workspace <button class="icon-only" type="button" data-new-project aria-label="New project">+</button></div>
+      <div class="side__projects" data-project-list></div>
+      <div class="side__label">Library</div>
+      <a href="#/assets" data-nav="assets"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="m3 13 4-4 4 4 2-2 4 4"/></svg>Asset library</a>
+      <a href="#/tokens" data-nav="tokens"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="13" cy="13" r="3"/><circle cx="13" cy="7" r="3"/></svg>Design tokens</a>
+      <a href="#/activity" data-nav="activity"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a5 5 0 0 0-5 5v3l-1.5 2.5h13L15 11V8a5 5 0 0 0-5-5zM8 16a2 2 0 0 0 4 0"/></svg>Activity</a>
+      <div class="side__label">For developers</div>
+      <a href="#/guide" data-nav="guide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 6-4 4 4 4M13 6l4 4-4 4"/></svg>Developer guide</a>
+    </nav>
+
+    <button class="me" type="button" data-me><span class="me__avatar" data-me-initial></span><span><b data-me-name></b><small>Click to change your name</small></span></button>
+  </aside>
+
+  <div class="main-wrap">
+    <button class="side-open" type="button" data-side-open aria-label="Open menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    <main class="main" data-main tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- Add design dialog -->
+<dialog class="dlg" data-dlg-design>
+  <form method="dialog" class="dlg__body" data-design-form>
+    <h2 data-dlg-title>Add design</h2>
+    <label class="drop" data-drop>
+      <input type="file" accept="image/*,.pdf" multiple data-files>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <b>Drop design files here or click to choose</b>
+      <small>PNG, JPG, WebP, GIF, SVG or PDF. Each file becomes a variation.</small>
+    </label>
+    <div class="drop__list" data-file-list></div>
+    <div class="form-grid">
+      <label class="field span2"><span>Title</span><input name="title" required placeholder="e.g. Cart drawer with offers tab"></label>
+      <label class="field"><span>Type</span><select name="type"><option value="new-section">New section</option><option value="improvement">Improvement</option></select></label>
+      <label class="field"><span>Status</span><select name="status"><option>Planned</option><option>In progress</option><option>Built</option></select></label>
+      <label class="field"><span>Group</span><select name="group" data-group-select></select></label>
+      <label class="field"><span>Linked theme section</span><select name="sectionId" data-section-select></select></label>
+      <label class="field span2"><span>Notes for developers</span><textarea name="notes" rows="3" placeholder="What should change? Spacing, colours, behaviour, copy…"></textarea></label>
+    </div>
+    <div class="dlg__actions">
+      <button class="btn btn--ghost" value="cancel" formnovalidate type="submit">Cancel</button>
+      <button class="btn" value="save" type="submit" data-dlg-save>Add design</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Generic prompt dialog -->
+<dialog class="dlg dlg--small" data-dlg-prompt>
+  <form method="dialog" class="dlg__body">
+    <h2 data-prompt-title></h2>
+    <div data-prompt-fields></div>
+    <div class="dlg__actions">
+      <button class="btn btn--ghost" value="cancel" formnovalidate type="submit">Cancel</button>
+      <button class="btn" value="ok" type="submit" data-prompt-ok>Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<!-- Developer guide content (rendered at #/guide) -->
+<template id="tpl-guide">
+  <div class="page doc">
+    <header class="page__head"><div><p class="crumbs">For developers</p><h1>Developer guide</h1><p class="muted">How to run the theme locally, check it and push it to a Shopify store.</p></div></header>
+    <h2>Overview</h2>
+    <ul>
+      <li><b>Platform:</b> Shopify Online Store 2.0 (JSON templates, sections everywhere).</li>
+      <li><b>Brand feel:</b> calm, natural, trustworthy. Lots of white space, soft edges, unhurried motion.</li>
+      <li><b>Copy tone:</b> warm, simple, encouraging. <b>No medical claims</b> ("cures", "treats", "heals").</li>
+      <li><b>Code rules:</b> see <code>CLAUDE.md</code> in the repo root.</li>
+    </ul>
+    <table class="table" data-owner-table></table>
+    <h2>Prerequisites</h2>
+    <table class="table">
+      <tr><th>Need</th><th>Notes</th></tr>
+      <tr><td>Node.js</td><td>A current LTS version supported by Shopify CLI</td></tr>
+      <tr><td>Git</td><td>For version control</td></tr>
+      <tr><td>Shopify CLI</td><td><code>npm install -g @shopify/cli@latest</code></td></tr>
+      <tr><td>Store access</td><td>A development store (Shopify Partners) or staff access with theme permissions</td></tr>
+    </table>
+    <h2>Commands</h2>
+    <div class="cmds">
+      <div><p><b>Local preview</b> with hot reload</p><div class="code"><button class="copy" type="button">Copy</button><pre>shopify theme dev --store &lt;store&gt;</pre></div></div>
+      <div><p><b>Lint the theme.</b> Must pass before every push.</p><div class="code"><button class="copy" type="button">Copy</button><pre>shopify theme check</pre></div></div>
+      <div><p><b>Upload as a new unpublished theme.</b> The live theme is untouched.</p><div class="code"><button class="copy" type="button">Copy</button><pre>shopify theme push --unpublished</pre></div></div>
+      <div><p><b>Fetch the merchant's edits</b> from the theme editor</p><div class="code"><button class="copy" type="button">Copy</button><pre>shopify theme pull --only config/settings_data.json --only "templates/*.json"</pre></div></div>
+      <div><p><b>Make a theme live,</b> after review</p><div class="code"><button class="copy" type="button">Copy</button><pre>shopify theme publish</pre></div></div>
+    </div>
+    <p class="callout"><b>Why pull first?</b> Choices made in the Shopify theme editor are saved in <code>config/settings_data.json</code> and <code>templates/*.json</code>. Pull them before changing code, or a push overwrites the merchant's work.</p>
+    <h2>Git workflow</h2>
+    <ol>
+      <li><code>main</code> always matches what is (or will be) live.</li>
+      <li>One branch per section or change, e.g. <code>section/hero-banner</code>.</li>
+      <li>Before merging, pull editor changes from the store and commit them on their own.</li>
+      <li>Open a pull request. Update <code>docs/assets/data.js</code> (this site) in the same PR.</li>
+      <li>After merge: <code>shopify theme check</code> → <code>shopify theme push --unpublished</code> → review → <code>shopify theme publish</code>.</li>
+    </ol>
+    <h2>Pre-push checklist</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <code>shopify theme check</code> passes</label></li>
+      <li><label><input type="checkbox"> Looks right at <b>360px</b>, tablet and desktop</label></li>
+      <li><label><input type="checkbox"> Accessibility: alt text from settings, visible focus, 4.5:1 contrast, keyboard works</label></li>
+      <li><label><input type="checkbox"> Reduced motion: rotation and animations stop under <code>prefers-reduced-motion</code></label></li>
+      <li><label><input type="checkbox"> No hard-coded colours: only <code>var(--…)</code> tokens or colour schemes</label></li>
+      <li><label><input type="checkbox"> No medical claims in copy</label></li>
+      <li><label><input type="checkbox"> Editor changes pulled first</label></li>
+      <li><label><input type="checkbox"> This handoff site updated</label></li>
+    </ul>
+    <h2>Shared pieces (open decisions)</h2>
+    <p>Changed only after agreement in the main chat. All undecided.</p>
+    <table class="table" data-shared-table></table>
+    <h2>Where designs are stored</h2>
+    <ul>
+      <li><b>Theme sections</b> (the Wellness Theme project) come from <code>docs/assets/data.js</code> and the live mock in <code>docs/preview.html</code>. Everyone who opens the site sees them.</li>
+      <li><b>Designs you upload</b> and variations you save are kept <b>in your browser only</b>. To share them, open the project, choose <b>Export</b>, and commit the file to <code>docs/projects/</code> (or send it; the other person uses <b>Import</b>).</li>
+      <li><b>Customisations</b> of the theme travel in the <b>Share link</b>.</li>
+    </ul>
+    <h2>Keeping this site current</h2>
+    <ol>
+      <li>When a section's settings change, edit its entry in <code>docs/assets/data.js</code> (ids, types, defaults, status).</li>
+      <li>Add a row to the <code>log</code> list in the same file.</li>
+      <li>When tokens are final, update them in <code>data.js</code>, <code>docs/assets/preview.css</code> and <code>assets/theme.css</code>.</li>
+      <li>Commit and push. GitHub Pages republishes in about a minute.</li>
+    </ol>
+  </div>
+</template>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

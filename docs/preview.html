@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wellness Theme — storefront preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Lora:wght@400;600&family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/preview.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ANNOUNCEMENT BAR -->
+<section class="sec announcement" data-section="announcement" data-pages="home product">
+  <div class="announcement__track" aria-live="polite">
+    <p class="announcement__msg is-active"><a href="#">Free shipping on orders over $50</a></p>
+    <p class="announcement__msg">New: the Evening Ritual set is here</p>
+    <p class="announcement__msg">Plastic-free packaging, always</p>
+  </div>
+  <button class="announcement__pause" type="button" aria-label="Pause announcements" aria-pressed="false">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+  </button>
+</section>
+
+<!-- HEADER -->
+<header class="sec header" data-section="header" data-pages="home product">
+  <div class="header__inner">
+    <button class="header__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <a class="header__logo" href="#" aria-label="Brand home">Your&nbsp;Brand</a>
+    <nav class="header__nav" aria-label="Main">
+      <a href="#" data-goto="home">Shop</a><a href="#" data-goto="product">Bestsellers</a><a href="#benefits">Ingredients</a><a href="#story">Our story</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="header__icons">
+      <a href="#" class="icon-btn" data-toggle="search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+      <a href="#" class="icon-btn" data-toggle="account" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.3-3.6 4.2-5.5 7.5-5.5s6.2 1.9 7.5 5.5"/></svg></a>
+      <a href="#" class="icon-btn" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-count" data-cart-count>0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="drawer__close" type="button" aria-label="Close menu">✕</button>
+    <nav aria-label="Mobile">
+      <a href="#" data-goto="home">Shop</a><a href="#" data-goto="product">Bestsellers</a><a href="#benefits">Ingredients</a><a href="#story">Our story</a><a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="sec hero" data-section="hero" data-pages="home">
+  <div class="hero__media" data-ph="hills"></div>
+  <div class="hero__overlay"></div>
+  <div class="hero__grid">
+    <div class="hero__content">
+      <h1 class="hero__heading">Gentle rituals for everyday calm</h1>
+      <p class="hero__sub">Plant-based body care, made in small batches. Slow down and feel at home in your skin.</p>
+      <div class="btn-row">
+        <a class="btn btn--solid" href="#">Shop bestsellers</a>
+        <a class="btn btn--outline hero__btn2" href="#">Our ingredients</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE WITH TEXT -->
+<section class="sec iwt" data-section="iwt" data-pages="home">
+  <div class="wrap iwt__inner">
+    <div class="iwt__media ph-frame" data-ph="leaves"></div>
+    <div class="iwt__text">
+      <p class="label">Our approach</p>
+      <h2>Simple formulas, chosen with care</h2>
+      <p>Every product starts with a short list of ingredients we can explain. Nothing extra, nothing hidden. Just honest care you can make part of your day.</p>
+      <a class="btn btn--solid" href="#">Learn more</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COLLECTION -->
+<section class="sec fc" data-section="fc" data-pages="home">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Bestsellers</h2>
+        <p class="muted">The everyday favourites our community comes back to.</p>
+      </div>
+      <a class="link-arrow fc__viewall" href="#">View all</a>
+    </div>
+    <div class="fc__grid" data-cards></div>
+  </div>
+</section>
+
+<!-- MAIN PRODUCT -->
+<section class="sec product" data-section="product" data-pages="product">
+  <div class="wrap product__inner">
+    <div class="product__gallery">
+      <div class="product__main ph-frame" data-ph="jar"></div>
+      <div class="product__thumbs">
+        <button class="ph-frame is-active" data-ph="jar" aria-label="Image 1"></button>
+        <button class="ph-frame" data-ph="tube" aria-label="Image 2"></button>
+        <button class="ph-frame" data-ph="leaves" aria-label="Image 3"></button>
+        <button class="ph-frame" data-ph="bottle" aria-label="Image 4"></button>
+      </div>
+    </div>
+    <div class="product__details">
+      <h1 class="product__title">Calming Body Balm</h1>
+      <div class="rating" aria-label="Rated 4.8 out of 5"><span class="stars" style="--r:4.8"></span><span class="muted">4.8 · 126 reviews</span></div>
+      <p class="price"><span class="price__now">$32.00</span> <s class="price__was">$38.00</s></p>
+      <p>A rich, softening balm with shea butter and lavender. Smooth it on after a warm shower for skin that feels comfortable all evening.</p>
+
+      <fieldset class="variants">
+        <legend>Size</legend>
+        <label><input type="radio" name="size" checked> <span>50 ml</span></label>
+        <label><input type="radio" name="size"> <span>100 ml</span></label>
+        <label><input type="radio" name="size"> <span>Refill</span></label>
+      </fieldset>
+
+      <fieldset class="purchase">
+        <legend class="sr-only">Purchase option</legend>
+        <label class="purchase__opt"><input type="radio" name="plan" checked> <span>One-time purchase</span><b>$32.00</b></label>
+        <label class="purchase__opt"><input type="radio" name="plan"> <span>Subscribe &amp; save 10%<small>Delivered every 30 days</small></span><b>$28.80</b></label>
+      </fieldset>
+
+      <div class="buy-row">
+        <div class="qty"><button type="button" aria-label="Decrease">−</button><input type="number" value="1" min="1" aria-label="Quantity"><button type="button" aria-label="Increase">+</button></div>
+        <button class="btn btn--solid btn--wide" type="button" data-add-to-cart>Add to cart</button>
+      </div>
+
+      <ul class="benefit-list">
+        <li>Vegan and cruelty-free</li><li>Fragrance from essential oils only</li><li>Recyclable aluminium tin</li>
+      </ul>
+
+      <div class="accordions">
+        <details open><summary>How to use</summary><p>Warm a small amount between your palms and smooth over skin. Best after a shower or bath.</p></details>
+        <details><summary>Ingredients</summary><p>Shea butter, sunflower oil, beeswax-free plant wax, lavender oil, vitamin E.</p></details>
+        <details><summary>Shipping &amp; returns</summary><p>Free shipping over $50. Unopened items can be returned within 30 days.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS / BENEFITS -->
+<section class="sec benefits" id="benefits" data-section="benefits" data-pages="home product">
+  <div class="wrap benefits__inner">
+    <div class="benefits__head">
+      <h2>Ingredients you can trust</h2>
+    </div>
+    <div class="benefits__grid">
+      <div class="benefit"><span class="benefit__icon" data-icon="leaf"></span><h3>Plant-based</h3><p>Botanical oils and butters at the heart of every formula.</p></div>
+      <div class="benefit"><span class="benefit__icon" data-icon="drop"></span><h3>Lightweight</h3><p>Absorbs quickly and leaves skin feeling soft, not greasy.</p></div>
+      <div class="benefit"><span class="benefit__icon" data-icon="sun"></span><h3>Daily ritual</h3><p>Gentle enough to use morning and night.</p></div>
+      <div class="benefit"><span class="benefit__icon" data-icon="heart"></span><h3>Cruelty-free</h3><p>Never tested on animals, from sourcing to shelf.</p></div>
+      <div class="benefit"><span class="benefit__icon" data-icon="shield"></span><h3>Small batches</h3><p>Made by hand and checked batch by batch.</p></div>
+      <div class="benefit"><span class="benefit__icon" data-icon="sparkle"></span><h3>Simply made</h3><p>No parabens, no synthetic fragrance, no fuss.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLES -->
+<section class="sec bundles" data-section="bundles" data-pages="home product">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>The Evening Ritual set</h2><p class="muted">Three favourites, better together.</p></div></div>
+    <div class="bundles__inner">
+      <div class="bundles__items">
+        <div class="bundle-item"><div class="ph-frame" data-ph="jar"></div><p>Calming Body Balm</p><span class="muted">$32.00</span></div>
+        <span class="bundle-plus" aria-hidden="true">+</span>
+        <div class="bundle-item"><div class="ph-frame" data-ph="bottle"></div><p>Lavender Bath Oil</p><span class="muted">$26.00</span></div>
+        <span class="bundle-plus" aria-hidden="true">+</span>
+        <div class="bundle-item"><div class="ph-frame" data-ph="tube"></div><p>Soft Hand Cream</p><span class="muted">$18.00</span></div>
+      </div>
+      <div class="bundles__summary">
+        <p class="muted">Together <s>$76.00</s></p>
+        <p class="bundles__price">$64.00</p>
+        <p class="badge">You save $12.00</p>
+        <button class="btn btn--solid btn--wide" type="button" data-add-to-cart="3">Add bundle to cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section class="sec story" id="story" data-section="story" data-pages="home">
+  <div class="wrap story__inner">
+    <div class="story__media ph-frame" data-ph="portrait"></div>
+    <div class="story__text">
+      <p class="label">Our story</p>
+      <h2>Started at a kitchen table</h2>
+      <p>We began by making balms for friends and family. Today we still make every batch by hand, with the same care and the same short ingredient lists.</p>
+      <blockquote class="story__quote">
+        <p>“I wanted products that feel like a deep breath at the end of the day.”</p>
+        <footer><span class="story__sig">Maya</span><b>Maya Lin</b><span class="muted">Founder</span></footer>
+      </blockquote>
+      <a class="btn btn--outline" href="#">Read our story</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec testimonials" data-section="testimonials" data-pages="home product">
+  <div class="wrap">
+    <div class="sec-head center"><div><h2>Loved by our community</h2><p class="muted">Kind words from real customers.</p></div></div>
+    <div class="t-grid">
+      <figure class="t-card"><span class="stars" style="--r:5" aria-label="5 out of 5"></span><blockquote>“My skin feels so comfortable. It's become my favourite part of the evening.”</blockquote><figcaption><span class="avatar">A</span><span><b>Aisha R.</b><small class="muted">Calming Body Balm</small></span></figcaption></figure>
+      <figure class="t-card"><span class="stars" style="--r:5" aria-label="5 out of 5"></span><blockquote>“Lovely, light scent and the packaging is beautiful. Bought one for my sister too.”</blockquote><figcaption><span class="avatar">J</span><span><b>Jonas K.</b><small class="muted">Lavender Bath Oil</small></span></figcaption></figure>
+      <figure class="t-card"><span class="stars" style="--r:4" aria-label="4 out of 5"></span><blockquote>“Absorbs fast, which I love. I keep the hand cream on my desk.”</blockquote><figcaption><span class="avatar">P</span><span><b>Priya S.</b><small class="muted">Soft Hand Cream</small></span></figcaption></figure>
+      <figure class="t-card"><span class="stars" style="--r:5" aria-label="5 out of 5"></span><blockquote>“Simple, honest and it smells like a spa. The refill option is a big plus.”</blockquote><figcaption><span class="avatar">L</span><span><b>Lena M.</b><small class="muted">Evening Ritual set</small></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq" id="faq" data-section="faq" data-pages="home product">
+  <div class="wrap faq__inner">
+    <div class="faq__head">
+      <h2>Questions, answered</h2>
+      <p class="muted">Can't find what you need? <a href="#">Contact us</a>.</p>
+    </div>
+    <div class="faq__list" data-one-open>
+      <details open><summary>Are your products suitable for sensitive skin?</summary><p>Our formulas are gentle and fragrance comes only from essential oils. If your skin is sensitive, try a small patch first.</p></details>
+      <details><summary>How long does shipping take?</summary><p>Most orders arrive in 3–5 working days.</p></details>
+      <details><summary>Can I pause or cancel my subscription?</summary><p>Yes, any time from your account page.</p></details>
+      <details><summary>Is your packaging recyclable?</summary><p>Our tins and glass bottles are fully recyclable, and refills cut packaging further.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="sec newsletter" data-section="newsletter" data-pages="home">
+  <div class="wrap newsletter__inner">
+    <h2>A little calm in your inbox</h2>
+    <p>Rituals, new arrivals and 10% off your first order.</p>
+    <form class="newsletter__form" onsubmit="event.preventDefault(); this.classList.add('is-done');">
+      <label class="sr-only" for="nl-email">Email</label>
+      <input id="nl-email" type="email" placeholder="Your email" required>
+      <button class="btn btn--solid" type="submit">Subscribe</button>
+      <p class="newsletter__ok" role="status">Thank you for joining us.</p>
+    </form>
+    <p class="newsletter__note">We send one email a fortnight. Unsubscribe any time.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="sec footer" data-section="footer" data-pages="home product">
+  <div class="wrap footer__cols">
+    <div><h3>Shop</h3><a href="#">Body care</a><a href="#">Bath</a><a href="#">Gift sets</a><a href="#">Refills</a></div>
+    <div><h3>Help</h3><a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Contact</a></div>
+    <div><h3>About</h3><p>Small-batch body care made with plant-based ingredients and a lot of patience.</p></div>
+    <div><h3>Stay in touch</h3><p>Join for rituals and new arrivals.</p><form class="mini-nl" onsubmit="event.preventDefault()"><label class="sr-only" for="ft-email">Email</label><input id="ft-email" type="email" placeholder="Email"><button class="btn btn--solid" type="submit">Join</button></form></div>
+  </div>
+  <div class="wrap footer__bottom">
+    <div class="socials" aria-label="Social links"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Pinterest">PI</a><a href="#" aria-label="TikTok">TT</a></div>
+    <div class="payments" aria-label="Payment methods"><span>VISA</span><span>MC</span><span>AMEX</span><span>PayPal</span><span>Shop Pay</span></div>
+    <p class="muted">© 2026 Your Brand · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Refunds</a></p>
+  </div>
+</footer>
+
+<script src="assets/preview.js"></script>
+</body>
+</html>
