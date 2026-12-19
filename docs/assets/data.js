@@ -1,4 +1,4 @@
-/* Wellness Theme — design handoff data.
+/* Storefront Theme — design handoff data.
    Single source for the "Sections", "Tokens" and "Log" views.
    Update this file when a section's settings change (see Developer guide → Keeping this site current). */
 

@@ -12,7 +12,7 @@
   var nowIso = function () { return new Date().toISOString(); };
 
   /* ================= constants ================= */
-  var BUILTIN_WS = 'ws-wellness', BUILTIN_PROJECT = 'wellness';
+  var BUILTIN_WS = 'ws-main', BUILTIN_PROJECT = 'theme';
   var FOLDERS = [
     { id: 'in-progress', name: 'In progress', color: '#E0A43A' },
     { id: 'next-release', name: 'Next release', color: '#5B7FD6' },
@@ -62,12 +62,17 @@
   var store = (function () {
     var base = {
       me: 'You', ws: BUILTIN_WS,
-      workspaces: [{ id: BUILTIN_WS, name: 'Wellness' }],
+      workspaces: [{ id: BUILTIN_WS, name: 'Studio' }],
       projects: [], designs: [], variations: [], notes: {}, activity: [],
       design: clone(DEFAULTS)
     };
     try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) Object.assign(base, saved); } catch (e) { /* fresh start */ }
     base.design = merge(clone(DEFAULTS), base.design || {});
+    /* rename older saved data (old ids and names) */
+    base.workspaces.forEach(function (w) { if (w.id === 'ws-wellness') { w.id = BUILTIN_WS; w.name = 'Studio'; } });
+    if (base.ws === 'ws-wellness') base.ws = BUILTIN_WS;
+    base.projects.forEach(function (p) { if (p.ws === 'ws-wellness') p.ws = BUILTIN_WS; });
+    base.designs.forEach(function (d) { if (d.projectId === 'wellness') d.projectId = BUILTIN_PROJECT; });
     return base;
   })();
   function merge(a, b) {
@@ -126,7 +131,7 @@
   }
 
   /* ================= model helpers ================= */
-  var BUILTIN = { id: BUILTIN_PROJECT, ws: BUILTIN_WS, name: 'Wellness Theme', folder: 'in-progress', builtIn: true };
+  var BUILTIN = { id: BUILTIN_PROJECT, ws: BUILTIN_WS, name: 'Storefront Theme', folder: 'in-progress', builtIn: true };
   function projectsIn(ws) { return (ws === BUILTIN_WS ? [BUILTIN] : []).concat(store.projects.filter(function (p) { return p.ws === ws; })); }
   function project(id) { return id === BUILTIN_PROJECT ? BUILTIN : store.projects.filter(function (p) { return p.id === id; })[0]; }
   function builtInDesigns() {
@@ -384,6 +389,7 @@
     closeMenu(); onDesignChange = null; thumbRO.disconnect();
     var fresh = main.cloneNode(false); main.replaceWith(fresh); main = fresh;
     var h = location.hash.replace(/^#\/?/, '').split('/');
+    if (h[0] === 'p' && h[1] === 'wellness') { h[1] = BUILTIN_PROJECT; location.replace('#/' + h.join('/')); return; }
     var r = { nav: '' };
     if (!h[0]) { location.replace('#/p/' + BUILTIN_PROJECT); return; }
     if (h[0] === 'projects') { r.nav = h[1] ? 'folder-' + h[1] : 'projects'; renderSide(r); viewProjects(h[1]); }
