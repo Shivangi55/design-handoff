@@ -1,6 +1,6 @@
-# Wellness Theme
+# Storefront Theme
 
-A Shopify Online Store 2.0 theme for a wellness brand.
+A Shopify Online Store 2.0 theme.
 
 ## Design handoff site
 
